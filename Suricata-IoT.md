@@ -20,7 +20,11 @@ Surcata has been built and tested on both the Raspberry Pi 2 and Raspberry Pi 3 
 
 A picture of the setup can be found [here](https://goo.gl/photos/Gr1hqFieQ25DzXts9).
 
-[https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi)
+The Linux kernel delivered with Raspbian does not properly support the OpenLabs 802.15.4 radio with a working network stack.  To get things to work requires cross compiling a more up-to-date kernel and installing it on the Raspberry Pi.
+
+Follow the instructions here [https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi) to build an install the required kernel.
+
+
 
 ## Setting up Suricata IoT on the [Itron Riva](https://itronriva.com/)
 
