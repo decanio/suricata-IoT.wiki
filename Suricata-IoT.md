@@ -16,7 +16,7 @@ Extensions found here currently include support for the following:
 
 ## Setting up Suricata IoT on Raspberry Pi
 
-Surcata has been built and tested on both the Raspberry Pi 2 and Raspberry Pi 3 boards running the Raspbian OS using the [OpenLabs Raspberry Pi 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio).
+Surcata has been built and tested on both the Raspberry Pi 2 and Raspberry Pi 3 boards running the [Raspbian OS](https://www.raspberrypi.org/downloads/raspbian/) using the [OpenLabs Raspberry Pi 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio).
 
 A picture of the Raspberry Pi with the OpenLabs radio installed can be found [here](https://goo.gl/photos/Gr1hqFieQ25DzXts9).
 
