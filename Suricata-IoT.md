@@ -109,4 +109,25 @@ Before moving onto building suricata its probably worth proving that you can bui
 
 Building suricata involves downloading and cross compiling several dependent libraries and then finally cross compiling and linking suricata.  Finally all of the pieces required to install suricata are copied to the Itron Riva Edge board.
 
+Cross compiling suricata for the Itron Riva was done on a machine running Ubuntu Linux 16.04 LTS.
 
+First create a work directory:
+
+    mkdir -p ~/work/itronriva
+
+Get a minimal set of dependent packages using the Ubuntu code repository _(note that the Itron Riva runtime environment is similar enough to Ubuntu that these seem to work)_:
+
+    cd ~/work/itronriva
+    sudo apt-get source jansson-dev
+    sudo apt-get source libpcap-dev
+    sudo apt-get source libyaml-dev
+    sudo apt-get source pcre-dev
+    sudo apt-get source file
+
+Create a build target directory on your cross development host:
+
+    mkdir -p ~/work/itronriva/target/usr
+
+Now download the suricata source code from this repository using:
+
+    git clone -b feature/IoT-v7-riva git@github.com:decanio/suricata-IoT.git
