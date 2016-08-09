@@ -89,5 +89,6 @@ Now to run suricata capturing packets from the 802.15.4 radio mon0 monitoring in
 
 ## Setting up Suricata IoT on the [Itron Riva](https://itronriva.com/)
 
+A picture of a network of Itron Riva boards can be found[here](https://goo.gl/photos/ZjNTkjpnfr19Hyv38).
 
 
