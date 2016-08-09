@@ -171,7 +171,6 @@ Now build the code:
     cd suricata-IoTgit
     git clone https://github.com/OISF/libhtp
     ./autogen.sh
-    ./configure
     ./configure --host=armv7l-timesys-linux-uclibcgnueabi \
                  --with-libpcre-includes=~/work/itronriva/target/usr/include \
                  --with-libpcre-libraries=~/work/itronriva/target/usr/lib \
