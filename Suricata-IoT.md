@@ -14,5 +14,13 @@ Extensions found here currently include support for the following:
 + Raspberry Pi w/ OpenLabs 2.4Ghz 802.15.4 radio
 + Itron Riva w/ Riva RF 900Mhz OpenWay 802.15.4 radio
 
+## Setting up Suricata IoT on Raspberry Pi
+
+Surcata has been built and tested on both the Raspberry Pi 2 and Raspberry Pi 3 boards running the Raspbian OS using the [OpenLabs Raspberry Pi 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio).
+
+A picture of the setup can be found [here](https://goo.gl/photos/Gr1hqFieQ25DzXts9).
+
+[https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi)
+
 
 
