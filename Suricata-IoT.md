@@ -18,7 +18,7 @@ Extensions found here currently include support for the following:
 
 Surcata has been built and tested on both the Raspberry Pi 2 and Raspberry Pi 3 boards running the Raspbian OS using the [OpenLabs Raspberry Pi 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio).
 
-A picture of the setup can be found [here](https://goo.gl/photos/Gr1hqFieQ25DzXts9).
+A picture of the Raspberry Pi with the OpenLabs radio installed can be found [here](https://goo.gl/photos/Gr1hqFieQ25DzXts9).
 
 The Suricata setup on the Raspberry Pi with the OpenLabs 802.15.4 radio monitors raw 802.15.4 packets delivered to suricata from the network stack.  Suricata is able to decode the 802.15.4 packets containing both the ZigBee protocol or alternatively IPv6 carried over the 6LoWPAN encapsulation.
 
@@ -89,6 +89,6 @@ Now to run suricata capturing packets from the 802.15.4 radio mon0 monitoring in
 
 ## Setting up Suricata IoT on the [Itron Riva](https://itronriva.com/)
 
-A picture of a network of Itron Riva boards can be found[here](https://goo.gl/photos/ZjNTkjpnfr19Hyv38).
+A picture of a small network of Itron Riva boards can be found [here](https://goo.gl/photos/ZjNTkjpnfr19Hyv38).
 
 
