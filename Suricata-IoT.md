@@ -6,13 +6,13 @@ Extensions found here currently include support for the following:
 
 ## Protocols
 
-+ 802.15.4 protocol decode
-+ ZigBee protocol decode
-+ 6LoWPAN protocol decode
++ [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4) protocol decode
++ [ZigBee](http://www.zigbee.org/) protocol decode
++ [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) protocol decode
 
 ## Platforms:
-+ Raspberry Pi w/ OpenLabs 2.4Ghz 802.15.4 radio
-+ Itron Riva w/ Riva RF 900Mhz OpenWay 802.15.4 radio
++ [Raspberry Pi](https://www.raspberrypi.org/) w/ [OpenLabs 2.4Ghz 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio)
++ [Itron Rive Edge](https://itronriva.com/) w/ [Riva RF 900Mhz 802.15.4 radio](https://itronriva.com/product/itron-riva-edge-rf-dev-kit/)
 
 ## Setting up Suricata IoT on Raspberry Pi
 
@@ -102,3 +102,11 @@ So therefore suricata running on the Itron Riva will only support its operation 
 Running suricata on the Itron Riva uses the stock kernel and runtime environment delivered with the Itron Riva.  However, a native code development environment is not supported on the Itron Riva.  Therefore cross compiling suricata for the Itron Riva is necessary.
 
 ### Building and Running Suricata for the Itron Riva
+
+Set up the Itron cross development environment by following the instructions in the [Itron Riva Edge SDK Setup Guide](https://itronriva.com/article/itron-riva-edge-sdk-setup-guide/).
+
+Before moving onto building suricata its probably worth proving that you can build and run the "Hello Itron Riva" example application described in the SDK Setup Guide.
+
+Building suricata involves downloading and cross compiling several dependent libraries and then finally cross compiling and linking suricata.  Finally all of the pieces required to install suricata are copied to the Itron Riva Edge board.
+
+
