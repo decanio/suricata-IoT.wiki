@@ -115,7 +115,7 @@ First create a work directory:
 
     mkdir -p ~/work/itronriva
 
-Get a minimal set of dependent packages using the Ubuntu code repository _(note that the Itron Riva runtime environment is similar enough to Ubuntu that these seem to work)_:
+Get a minimal set of dependent libraries using the Ubuntu code repository _(note that the Itron Riva runtime environment is similar enough to Ubuntu that these seem to work)_:
 
     cd ~/work/itronriva
     sudo apt-get source libjansson-dev
@@ -128,6 +128,60 @@ Create a build target directory on your cross development host:
 
     mkdir -p ~/work/itronriva/target/usr
 
+Build the dependent libraries:
+
+Build libpcap:
+
+    cd ~/work/itronriva/libpcap-1.7.4
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --with-pcap=linux --prefix=~/work/itronriva/target/usr
+    make
+    make install
+
+Build libjansson:
+
+    cd ~/work/itronriva/jansson-2.7
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=~/work/itronriva/target/usr
+    make
+    make install
+
+Build libyaml:
+
+    cd ~/work/itronriva/libyaml-0.1.6
+    ./configure --build=armv7l-timesys-linux-uclibcgnueabi --host=x86_64 --prefix=~/work/itronriva/target/usr
+    make
+    make install
+
+Build libmagic:
+
+    cd ~/work/itronriva/file-5.25
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=~/work/itronriva/target/usr
+    make
+    make install
+
+_Note the build and installation of libmagic desribed here doesn't quite work.  Therefore libmagic support in this Itron Riva version of suricata has been disabled until this is sorted out._
+
+
 Now download the suricata source code from this repository using:
 
+    cd ~/work/itronriva
     git clone -b feature/IoT-v7-riva git@github.com:decanio/suricata-IoT.git
+
+Now build the code:
+
+    cd suricata-IoTgit
+    git clone https://github.com/OISF/libhtp
+    ./autogen.sh
+    ./configure
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi \
+                 --with-libpcre-includes=~/work/itronriva/target/usr/include \
+                 --with-libpcre-libraries=~/work/itronriva/target/usr/lib \
+                 --with-libyaml-includes=~/work/itronriva/target/usr/include \
+                 --with-libyaml-libraries=~/work/itronriva/target/usr/lib \
+                 --with-libpcap-includes=~/work/itronriva/target/usr/include \
+                 --with-libpcap-libraries=~/work/itronriva/target/usr/lib \
+                 --with-libmagic-includes=~/work/itronriva/target/usr/include \
+                 --with-libmagic-libraries=~/work/itronriva/target/usr/lib \
+                 --with-libjansson-includes=~/work/itronriva/target/usr/include \
+                 --with-libjansson-libraries=~/work/itronriva/target/usr/lib \
+                 --prefix=/media/sda1
+    make
