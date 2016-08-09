@@ -118,10 +118,10 @@ First create a work directory:
 Get a minimal set of dependent packages using the Ubuntu code repository _(note that the Itron Riva runtime environment is similar enough to Ubuntu that these seem to work)_:
 
     cd ~/work/itronriva
-    sudo apt-get source jansson-dev
+    sudo apt-get source libjansson-dev
     sudo apt-get source libpcap-dev
     sudo apt-get source libyaml-dev
-    sudo apt-get source pcre-dev
+    sudo apt-get source libpcre3-dev
     sudo apt-get source file
 
 Create a build target directory on your cross development host:
