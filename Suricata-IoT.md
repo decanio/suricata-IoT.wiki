@@ -32,7 +32,7 @@ The Linux kernel delivered with Raspbian does not properly support the OpenLabs 
 
 Follow the instructions here [https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi) to build an install the required kernel.
 
-### Building Suricata for the Raspberry Pi
+### Building and Running Suricata on the Raspberry Pi
 
 Log into your Raspberry Pi running your newly installed kernel.
 
@@ -89,6 +89,16 @@ Now to run suricata capturing packets from the 802.15.4 radio mon0 monitoring in
 
 ## Setting up Suricata IoT on the [Itron Riva](https://itronriva.com/)
 
+The [Itron RF board](https://itronriva.com/product/itron-riva-edge-rf-dev-kit/) is a 900Mhz 802,15.4 radio built to reach longer distances than the 2.4Ghz 802.15.4 radio used on the Raspberry Pi.
+
 A picture of a small network of Itron Riva boards can be found [here](https://goo.gl/photos/ZjNTkjpnfr19Hyv38).
 
+At the time of this writing the network stack supporting the Itron RF board delivers IPv6 packets to the packet sniffing interface.  Therefore suricata does not have visibility into the operation of the layers beneath IPv6.  I'm told that future version of the network stack may provide more visibility.
 
+So therefore suricata running on the Itron Riva will only support its operation at and above the IPv6 layer.  A special Itron specific switch has been added to suricata to support this mode of operation.
+
+## Setting up Suricata IoT on the Itron Riva
+
+Running suricata on the Itron Riva uses the stock kernel and runtime environment delivered with the Itron Riva.  However, a native code development environment is not supported on the Itron Riva.  Therefore cross compiling suricata for the Itron Riva is necessary.
+
+### Building and Running Suricata for the Itron Riva
