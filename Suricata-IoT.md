@@ -22,5 +22,7 @@ A picture of the setup can be found [here](https://goo.gl/photos/Gr1hqFieQ25DzXt
 
 [https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi)
 
+## Setting up Suricata IoT on the [Itron Riva](https://itronriva.com/)
+
 
 
