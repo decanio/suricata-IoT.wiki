@@ -50,6 +50,9 @@ Now build the code:
     ./autogen.sh
     ./configure
     make
+
+And finally install suricata and along with a full configuration:
+
     sudo make install-full
     sudo ldconfig
 
@@ -60,7 +63,7 @@ To prepare the 802.15.4 radio for monitoring perform the following steps:
     sudo iwpan phy phy0 interface add mon0 type monitor
     sudo ifconfig mon0 up promisc
 
-I've created a startup.sh script I use to avoid running these commands repeatedly containing the following:
+Alternatively, I've created a startup.sh script I use to avoid running these commands repeatedly containing the following:
 
     #!/bin/sh
     iwpan phy phy0 set channel 0 11
@@ -68,11 +71,11 @@ I've created a startup.sh script I use to avoid running these commands repeatedl
     iwpan phy phy0 interface add mon0 type monitor
     ifconfig mon0 up promisc
 
-which I run as:
+which can be run with:
 
     sudo ./startup.sh
 
-Now to run suricata capturing packets from the 802.15.4 radio use:
+Now to run suricata capturing packets from the 802.15.4 radio mon0 monitoring interface we created use:
 
     suricata -c suricata/suricata.yaml --pcap=mon0 --runmode=single
 
