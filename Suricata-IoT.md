@@ -32,16 +32,42 @@ Log into your Raspberry Pi running your newly installed kernel.
 
 Download the suricata source code from this repository using:
 
-`git clone -b feature/IoT-v7 git@github.com:decanio/suricata-IoT.git`
+    git clone -b feature/IoT-v7 git@github.com:decanio/suricata-IoT.git
 
 Now build the code:
 
-`cd suricata-IoTgit clone https://github.com/OISF/libhtp
-./autogen.sh
-./configure
-make
-sudo make install
-sudo ldconfig`
+    cd suricata-IoTgit
+    git clone https://github.com/OISF/libhtp
+    ./autogen.sh
+    ./configure
+    make
+    sudo make install
+    sudo ldconfig
+
+To prepare the 802.15.4 radio for monitoring perform the following steps:
+
+    sudo iwpan phy phy0 set channel 0 11
+    sudo iwpan dev wpan0 del
+    sudo iwpan phy phy0 interface add mon0 type monitor
+    sudo ifconfig mon0 up promisc
+
+I've created a startup.sh script I use to avoid running these commands repeatedly containing the following:
+
+    #!/bin/sh
+    iwpan phy phy0 set channel 0 11
+    iwpan dev wpan0 del
+    iwpan phy phy0 interface add mon0 type monitor
+    ifconfig mon0 up promisc
+
+which I run as:
+
+    sudo ./startup.sh
+
+Now to run suricata capturing packets from the 802.15.4 radio use:
+
+    suricata -c suricata/suricata.yaml --pcap=mon0 --runmode=single
+
+
 
 ## Setting up Suricata IoT on the [Itron Riva](https://itronriva.com/)
 
