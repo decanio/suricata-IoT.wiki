@@ -89,7 +89,7 @@ Now to run suricata capturing packets from the 802.15.4 radio mon0 monitoring in
 
 ## Setting up Suricata IoT on the [Itron Riva](https://itronriva.com/)
 
-The [Itron RF board](https://itronriva.com/product/itron-riva-edge-rf-dev-kit/) is a 900Mhz 802,15.4 radio built to reach longer distances than the 2.4Ghz 802.15.4 radio used on the Raspberry Pi.
+The [Itron RF board](https://itronriva.com/product/itron-riva-edge-rf-dev-kit/) is a 900Mhz 802,15.4 radio built to reach longer distances than the 2.4Ghz 802.15.4 radio used on the Raspberry Pi.  The Itron Riva's RF radio carries IPv6 traffic over 6LoWPAN.
 
 A picture of a small network of Itron Riva boards can be found [here](https://goo.gl/photos/ZjNTkjpnfr19Hyv38).
 
