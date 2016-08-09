@@ -12,7 +12,7 @@ Extensions found here currently include support for the following:
 
 ## Platforms:
 + [Raspberry Pi](https://www.raspberrypi.org/) w/ [OpenLabs 2.4Ghz 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio)
-+ [Itron Rive Edge](https://itronriva.com/) w/ [Riva RF 900Mhz 802.15.4 radio](https://itronriva.com/product/itron-riva-edge-rf-dev-kit/)
++ [Itron Riva Edge](https://itronriva.com/) w/ [Riva RF 900Mhz 802.15.4 radio](https://itronriva.com/product/itron-riva-edge-rf-dev-kit/)
 
 ## Setting up Suricata IoT on Raspberry Pi
 
@@ -87,7 +87,7 @@ Now to run suricata capturing packets from the 802.15.4 radio mon0 monitoring in
 
 
 
-## Setting up Suricata IoT on the [Itron Riva](https://itronriva.com/)
+## Setting up Suricata IoT on the [Itron Riva Edge](https://itronriva.com/)
 
 The [Itron RF board](https://itronriva.com/product/itron-riva-edge-rf-dev-kit/) is a 900Mhz 802,15.4 radio built to reach longer distances than the 2.4Ghz 802.15.4 radio used on the Raspberry Pi.  The Itron Riva's RF radio carries IPv6 traffic over 6LoWPAN.
 
@@ -95,13 +95,13 @@ A picture of a small network of Itron Riva boards can be found [here](https://go
 
 At the time of this writing the network stack supporting the Itron RF board delivers IPv6 packets to the packet sniffing interface.  Therefore suricata does not have visibility into the operation of the layers beneath IPv6.  I'm told that future version of the network stack may provide more visibility.
 
-So therefore suricata running on the Itron Riva will only support its operation at and above the IPv6 layer.  A special Itron specific switch has been added to suricata to support this mode of operation.
+So therefore suricata running on the Itron Riva Edge will only support its operation at and above the IPv6 layer.  A special Itron specific switch has been added to suricata to support this mode of operation.
 
-## Setting up Suricata IoT on the Itron Riva
+## Setting up Suricata IoT on the Itron Riva Edge
 
-Running suricata on the Itron Riva uses the stock kernel and runtime environment delivered with the Itron Riva.  However, a native code development environment is not supported on the Itron Riva.  Therefore cross compiling suricata for the Itron Riva is necessary.
+Running suricata on the Itron Riva uses the stock kernel and runtime environment delivered with the Itron Riva Edge.  However, a native code development environment is not supported on the Itron Riva Edge.  Therefore cross compiling suricata for the Itron Riva Edge is necessary.
 
-### Building and Running Suricata for the Itron Riva
+### Building and Running Suricata for the Itron Riva Edge
 
 Set up the Itron cross development environment by following the instructions in the [Itron Riva Edge SDK Setup Guide](https://itronriva.com/article/itron-riva-edge-sdk-setup-guide/).
 
