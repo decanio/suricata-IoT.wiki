@@ -30,7 +30,16 @@ Follow the instructions here [https://github.com/RIOT-OS/RIOT/wiki/How-to-instal
 
 Log into your Raspberry Pi running your newly installed kernel.
 
-Download the suricata source code from this repository using:
+Prepare your Raspberry Pi's build environment using:
+
+    sudo apt-get -y install libpcre3 libpcre3-dbg libpcre3-dev \
+    build-essential autoconf automake libtool libpcap-dev libnet1-dev \
+    libyaml-0-2 libyaml-dev pkg-config zlib1g zlib1g-dev libcap-ng-dev libcap-ng0 \
+    make libmagic-dev libjansson-dev
+
+    sudo apt-get install git-core
+
+Now download the suricata source code from this repository using:
 
     git clone -b feature/IoT-v7 git@github.com:decanio/suricata-IoT.git
 
@@ -41,7 +50,7 @@ Now build the code:
     ./autogen.sh
     ./configure
     make
-    sudo make install
+    sudo make install-full
     sudo ldconfig
 
 To prepare the 802.15.4 radio for monitoring perform the following steps:
