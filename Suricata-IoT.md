@@ -113,48 +113,55 @@ Cross compiling suricata for the Itron Riva was done on a machine running Ubuntu
 
 First create a work directory:
 
-    mkdir -p ~/work/itronriva
+    mkdir -p $HOME/work/itronriva
 
 Get a minimal set of dependent libraries using the Ubuntu code repository _(note that the Itron Riva runtime environment is similar enough to Ubuntu that these seem to work)_:
 
-    cd ~/work/itronriva
-    sudo apt-get source libjansson-dev
-    sudo apt-get source libpcap-dev
-    sudo apt-get source libyaml-dev
-    sudo apt-get source libpcre3-dev
-    sudo apt-get source file
+    cd $HOME/work/itronriva
+    apt-get source libjansson-dev
+    apt-get source libpcap-dev
+    apt-get source libyaml-dev
+    apt-get source libpcre3-dev
+    apt-get source file
 
 Create a build target directory on your cross development host:
 
-    mkdir -p ~/work/itronriva/target/usr
+    mkdir -p $HOME/work/itronriva/target/usr
 
 Build the dependent libraries:
 
 Build libpcap:
 
-    cd ~/work/itronriva/libpcap-1.7.4
-    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --with-pcap=linux --prefix=~/work/itronriva/target/usr
+    cd $HOME/work/itronriva/libpcap-1.7.4
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --with-pcap=linux --prefix=$HOME/work/itronriva/target/usr
     make
     make install
 
 Build libjansson:
 
-    cd ~/work/itronriva/jansson-2.7
-    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=~/work/itronriva/target/usr
+    cd $HOME/work/itronriva/jansson-2.7
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=$HOME/work/itronriva/target/usr
     make
     make install
 
 Build libyaml:
 
-    cd ~/work/itronriva/libyaml-0.1.6
-    ./configure --build=armv7l-timesys-linux-uclibcgnueabi --host=x86_64 --prefix=~/work/itronriva/target/usr
+    cd $HOME/work/itronriva/libyaml-0.1.6
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=$HOME/work/itronriva/target/usr
+    make
+    make install
+
+Build libpcre:
+
+    cd $HOME/work/itronriva/pcre3-8.38
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=$HOME/work/itronriva/target/usr
     make
     make install
 
 Build libmagic:
 
-    cd ~/work/itronriva/file-5.25
-    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=~/work/itronriva/target/usr
+    cd $HOME/work/itronriva/file-5.25
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=$HOME/work/itronriva/target/usr
     make
     make install
 
@@ -163,24 +170,74 @@ _Note the build and installation of libmagic desribed here doesn't quite work.  
 
 Now download the suricata source code from this repository using:
 
-    cd ~/work/itronriva
+    cd $HOME/work/itronriva
     git clone -b feature/IoT-v7-riva git@github.com:decanio/suricata-IoT.git
 
 Now build the code:
 
-    cd suricata-IoTgit
+    cd suricata-IoT
     git clone https://github.com/OISF/libhtp
     ./autogen.sh
     ./configure --host=armv7l-timesys-linux-uclibcgnueabi \
-                 --with-libpcre-includes=~/work/itronriva/target/usr/include \
-                 --with-libpcre-libraries=~/work/itronriva/target/usr/lib \
-                 --with-libyaml-includes=~/work/itronriva/target/usr/include \
-                 --with-libyaml-libraries=~/work/itronriva/target/usr/lib \
-                 --with-libpcap-includes=~/work/itronriva/target/usr/include \
-                 --with-libpcap-libraries=~/work/itronriva/target/usr/lib \
-                 --with-libmagic-includes=~/work/itronriva/target/usr/include \
-                 --with-libmagic-libraries=~/work/itronriva/target/usr/lib \
-                 --with-libjansson-includes=~/work/itronriva/target/usr/include \
-                 --with-libjansson-libraries=~/work/itronriva/target/usr/lib \
-                 --prefix=/media/sda1
+                --with-libpcre-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libpcre-libraries=$HOME/work/itronriva/target/usr/lib \
+                --with-libyaml-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libyaml-libraries=$HOME/work/itronriva/target/usr/lib \
+                --with-libpcap-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libpcap-libraries=$HOME/work/itronriva/target/usr/lib \
+                --with-libmagic-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libmagic-libraries=$HOME/work/itronriva/target/usr/lib \
+                --with-libjansson-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libjansson-libraries=$HOME/work/itronriva/target/usr/lib \
+                --prefix=$HOME/work/itronriva/target/usr/local
     make
+
+A script to perform the entire operation is as follows:
+
+    #!/bin/sh
+    cd $HOME/work/itronriva
+    apt-get source libjansson-dev
+    apt-get source libpcap-dev
+    apt-get source libyaml-dev
+    apt-get source libpcre3-dev
+    apt-get source file
+    mkdir -p $HOME/work/itronriva/target/usr
+    cd $HOME/work/itronriva/libpcap-1.7.4
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --with-pcap=linux --prefix=$HOME/work/itronriva/target/usr
+    make
+    make install
+    cd $HOME/work/itronriva/jansson-2.7
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=$HOME/work/itronriva/target/usr
+    make
+    make install
+    cd $HOME/work/itronriva/libyaml-0.1.6
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=$HOME/work/itronriva/target/usr
+    make
+    make install
+    cd $HOME/work/itronriva/pcre3-8.38
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=$HOME/work/itronriva/target/usr
+    make
+    make install
+    cd $HOME/work/itronriva/file-5.25
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi --prefix=$HOME/work/itronriva/target/usr
+    make
+    make install
+    cd $HOME/work/itronriva
+    git clone -b feature/IoT-v7-riva git@github.com:decanio/suricata-IoT.git
+    cd suricata-IoT
+    git clone https://github.com/OISF/libhtp
+    ./autogen.sh
+    ./configure --host=armv7l-timesys-linux-uclibcgnueabi \
+                --with-libpcre-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libpcre-libraries=$HOME/work/itronriva/target/usr/lib \
+                --with-libyaml-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libyaml-libraries=$HOME/work/itronriva/target/usr/lib \
+                --with-libpcap-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libpcap-libraries=$HOME/work/itronriva/target/usr/lib \
+                --with-libmagic-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libmagic-libraries=$HOME/work/itronriva/target/usr/lib \
+                --with-libjansson-includes=$HOME/work/itronriva/target/usr/include \
+                --with-libjansson-libraries=$HOME/work/itronriva/target/usr/lib \
+                --prefix=$HOME/work/itronriva/target/usr/local
+    make
+
