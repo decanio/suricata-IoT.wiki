@@ -192,9 +192,20 @@ Now build the code:
                 --prefix=$HOME/work/itronriva/target/usr/local
     make
 
-A script to perform the entire operation is as follows:
+Due to configuring suricata using _--prefix=$HOME/work/itronriva/target/usr/local_ we need to fix up the suricata.yaml configuration file and the suricatasc script so that when we copy the target directory from the host to the target they will reference the directory used on the target.
+
+    cd $HOME/work/itronriva/target/usr/local/etc/suricata
+    echo sSSS$HOME/work/itronriva/targetSSSSSSg >script
+    sed -i 's/\//\\\//g' script
+    sed -i 's/SSS/\//g' script
+    sed -f script -i suricata.yaml
+    sed -f script -i $HOME/work/itronriva/target/usr/local/bin/suricatasc
+    rm script
+
+A script to perform the entire build operation is as follows:
 
     #!/bin/sh
+    mkdir -p $HOME/work/itronriva
     cd $HOME/work/itronriva
     apt-get source libjansson-dev
     apt-get source libpcap-dev
@@ -240,4 +251,12 @@ A script to perform the entire operation is as follows:
                 --with-libjansson-libraries=$HOME/work/itronriva/target/usr/lib \
                 --prefix=$HOME/work/itronriva/target/usr/local
     make
+    make install-full
+    cd $HOME/work/itronriva/target/usr/local/etc/suricata
+    echo sSSS$HOME/work/itronriva/targetSSSSSSg >script
+    sed -i 's/\//\\\//g' script
+    sed -i 's/SSS/\//g' script
+    sed -f script -i suricata.yaml
+    sed -f script -i $HOME/work/itronriva/target/usr/local/bin/suricatasc
+    rm script
 
