@@ -276,3 +276,8 @@ A script to perform the entire build operation is as follows:
     sed -f script -i $HOME/work/itronriva/target/usr/local/bin/suricatasc
     rm script
 
+## TODO
+
+Expect these instructions to be enhanced and updated over time.
+
+If you find errors or omissions in these instructions don't hesitate to contact decanio.tom at gmail.com
