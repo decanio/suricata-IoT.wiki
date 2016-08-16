@@ -4,15 +4,31 @@ This repository contains extensions to the Suricata IDS/IPS/NSM to support Inter
 
 Extensions found here currently include support for the following:
 
-## Protocols
+## Datalink Protocols
 
-+ [802.15.4](https://en.wikipedia.org/wiki/IEEE_802.15.4) protocol decode
++ [802.15.4](http://en.wikipedia.org/wiki/IEEE_802.15.4) protocol decode
 + [ZigBee](http://www.zigbee.org/) protocol decode
-+ [6LoWPAN](https://en.wikipedia.org/wiki/6LoWPAN) protocol decode
++ [6LoWPAN](http://en.wikipedia.org/wiki/6LoWPAN) protocol decode
+
+This version of Suricata adds decoders for the datalink protocols commonly utilized in wireless IoT networks listed above.
+
+## Application Layer Protocols
+
++ [Constrained Application Protocol (CoAP)](http://http://coap.technology/)
++ [MQTT](https://en.wikipedia.org/wiki/MQTT)
+
+In addition support is being added for these messaging protocols commonly used in IoT networks to communicate between IoT devices and applications typically hosted in the cloud.  The implementation of these protocols is still considered a work in progress.  Therefore their implementations can be found on their own feature branches in the source code repository and haven't yet been merged into the mainline IoT branches.
+
+The list of additional application layer protocols will likely be expanded over time as dictated by interest and demand.
 
 ## Platforms:
 + [Raspberry Pi](https://www.raspberrypi.org/) w/ [OpenLabs 2.4Ghz 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio)
 + [Itron Riva Edge](https://itronriva.com/) w/ [Riva RF 900Mhz 802.15.4 radio](https://itronriva.com/product/itron-riva-edge-rf-dev-kit/)
+
+The code found in this code repository has been tested on these hardware platforms.  The code will probably run on similar platforms but hasn't been validated to date.
+
+Instructions for building the code for each of these platforms follows.
+
 
 ## Setting up Suricata IoT on Raspberry Pi
 
