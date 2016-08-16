@@ -67,7 +67,7 @@ Now download the suricata source code from this repository using:
 
 Now build the code:
 
-    cd suricata-IoTgit
+    cd suricata-IoT
     git clone https://github.com/OISF/libhtp
     ./autogen.sh
     ./configure
